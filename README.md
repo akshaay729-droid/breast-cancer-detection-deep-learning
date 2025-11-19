@@ -1,216 +1,136 @@
-Breast Cancer Detection using Deep Learning
+Breast Cancer Detection Using Deep Learning
 
-This repository contains a complete implementation of a Breast Cancer Detection System using a Convolutional Neural Network (CNN) built from scratch in Python, TensorFlow, and Keras. The project was developed by Akshat Agrawal, Madhav Institute of Technology and Science (MITS), Gwalior.
+This repository contains an end-to-end implementation of a Convolutional Neural Network (CNN) model developed for binary classification of breast cancer images. The model classifies input images into two categories: Cancer and Non-Cancer.
+The project has been developed in Google Colab using Python, TensorFlow, and essential image processing libraries.
 
-The system classifies breast images into two categories:
+This repository is maintained by Akshat Agrawal, Madhav Institute of Technology and Science (MITS), Gwalior.
+
+1. Project Overview
+
+Breast cancer remains one of the leading causes of mortality among women worldwide. Early detection significantly increases the chances of successful treatment. This project explores the use of deep learning techniques to classify medical images into cancerous and non-cancerous categories.
+
+The implemented CNN model is built from scratch without using pre-trained architectures. The workflow includes dataset upload, preprocessing, model training, performance visualization, and classification of new images.
+
+The code provided in this repository is designed to be run in Google Colab, enabling easy image upload and GPU support.
+
+2. Features
+
+Upload custom datasets directly using Google Colab's file upload interface.
+
+Automatic preprocessing of images including resizing, RGB conversion, and array transformation.
+
+CNN architecture built entirely from scratch using TensorFlow/Keras.
+
+Model trained using binary cross-entropy loss and the Adam optimizer.
+
+Visualization of training accuracy and loss over epochs.
+
+Classification of multiple new images uploaded by the user.
+
+CNN architecture diagram generation using plot_model.
+
+Additional visual diagrams for understanding the model structure using Plotly.
+
+Supports end-to-end execution within a single notebook.
+
+3. Technical Details
+3.1 Image Preprocessing
+
+The uploaded images (cancer and non-cancer) undergo:
+
+RGB conversion
+
+Resizing to 224×224
+
+Conversion to NumPy arrays
+
+Batch dimension expansion
+
+The preprocessing ensures that all images match the model’s input size and format.
+
+3.2 Model Architecture
+
+The primary CNN model consists of:
+
+Convolutional layers with ReLU activation
+
+Max-Pooling layers
+
+Flatten layer
+
+Dense layers
+
+Sigmoid output layer for binary classification
+
+Optimizer: Adam
+Loss function: Binary Cross-Entropy
+Evaluation Metric: Accuracy
+
+An extended architecture version with dropout and an additional convolutional layer is also included for experimentation.
+
+3.3 Model Training
+
+The model is trained on the uploaded dataset for a specified number of epochs (default: 5).
+Training history (accuracy and loss) is stored and visualized using Matplotlib.
+
+3.4 Image Classification
+
+Multiple new images can be uploaded for testing. Each image is preprocessed and passed through the trained model. Predictions are printed as:
 
 Cancer
 
 Non-Cancer
 
-The workflow includes uploading datasets, preprocessing images, training the CNN model, visualizing performance, and classifying new images.
+4. Visualizations Included
 
-Repository Structure
-breast-cancer-detection-deep-learning/
-│
-├── breast_cancer.ipynb        # Main Google Colab notebook
-├── cnn_architecture.png       # Model architecture visualization
-├── cnn_model_architecture.png # Detailed CNN architecture
-├── README.md                  # Project documentation
-└── other files...             # Supporting files generated in Colab
+Training accuracy plot
 
-Project Overview
+Training loss plot
 
-This project demonstrates how to design and train a CNN model using custom image datasets. The workflow is entirely implemented in Google Colab, allowing users to upload images, train the model interactively, and preview classification results.
+CNN architecture diagram using plot_model()
 
-It focuses on:
+CNN architecture schematic using Plotly
 
-Manual dataset upload (Cancer and Non-Cancer images)
+These visualizations help understand both the performance and structure of the model.
 
-Building CNN architectures step-by-step
+5. Requirements
 
-Training and evaluating the model
+This project uses the following dependencies:
 
-Generating and visualizing model architecture diagrams
-
-Classifying new images uploaded by the user
-
-Plotting training accuracy and loss curves
-
-Features
-1. Image Upload System
-
-Users upload:
-
-Breast cancer images
-
-Non-cancer images
-
-These images are preprocessed to uniform size (224×224×3) and converted to arrays.
-
-2. Image Preprocessing
-
-The preprocessing pipeline includes:
-
-Converting images to RGB
-
-Resizing to match the model input
-
-Flattening and expanding dimensions
-
-Combining images into NumPy tensors
-
-Creating labels (1 for Cancer, 0 for Non-Cancer)
-
-3. CNN Model Development
-
-You implemented multiple CNN architectures. The main model includes:
-
-Conv2D → ReLU
-
-MaxPooling2D
-
-Conv2D → ReLU
-
-MaxPooling2D
-
-Flatten
-
-Dense → ReLU
-
-Dense → Sigmoid
-
-The binary output predicts whether an image shows signs of cancer.
-
-4. Model Training
-
-The model is trained with:
-
-Loss: Binary Crossentropy
-
-Optimizer: Adam
-
-Metric: Accuracy
-
-Epochs: 5
-
-Batch Size: 32
-
-Training history is captured and plotted for analysis.
-
-5. Performance Visualization
-
-The notebook generates:
-
-Training Accuracy Curve
-
-Training Loss Curve
-
-CNN Architecture Diagram (using plot_model and Plotly)
-
-These visuals help understand model behavior and architecture depth.
-
-6. Classification of New Images
-
-Users can upload multiple new images after training.
-For each image, the model:
-
-Preprocesses the image
-
-Predicts class probability
-
-Outputs "Cancer" or "Non-Cancer"
-
-Technical Details
-Libraries Used
+Python
 
 TensorFlow / Keras
 
 NumPy
 
-PIL (Pillow)
+Pillow (PIL)
 
 Matplotlib
 
 Plotly
 
-Google Colab files API
+Google Colab environment for file uploads
 
-Input Requirements
+All necessary installations are included in the notebook.
 
-Input images must be in JPG, PNG, or similar formats
+6. How to Use
 
-Images are automatically converted to 224×224 RGB
+Clone this repository.
 
-Output
+Open the .ipynb file in Google Colab.
 
-Printed classification result for each uploaded image
+Upload cancer and non-cancer image sets when prompted.
 
-CNN architecture diagrams
+Train the model.
 
-Training curves
+Visualize training graphs.
 
-How to Run the Project
-1. Open Notebook in Google Colab
+Upload new images for testing.
 
-Upload the breast_cancer.ipynb file to Google Colab.
+View the classification results printed in the output.
 
-2. Upload Dataset
+7. Project Purpose
 
-When prompted:
+The project is intended for academic learning and experimentation with deep learning techniques applied to medical image classification. It demonstrates how a CNN can be constructed, trained, visualized, and deployed for image-based diagnosis tasks.
 
-Upload cancer images
-
-Upload non-cancer images
-
-3. Train the Model
-
-Run the cell that starts model training.
-Training history and accuracy/loss plots will appear.
-
-4. Upload New Images
-
-After training, upload your test images to classify them.
-
-5. View Results
-
-The notebook will display:
-
-File name
-
-Model prediction (Cancer / Non-Cancer)
-
-Model Architecture Summary
-Input
-
-Shape: 224 × 224 × 3
-
-Layers
-
-Conv2D (32 filters, 3×3, ReLU)
-
-MaxPooling2D (2×2)
-
-Conv2D (64 filters, 3×3, ReLU)
-
-MaxPooling2D (2×2)
-
-Flatten
-
-Dense (128 units, ReLU)
-
-Dense (1 unit, Sigmoid)
-
-Future Enhancements
-
-Introduce data augmentation for improved generalization
-
-Add separate training/validation/test split
-
-Save and export trained model (.h5)
-
-Add Grad-CAM/XAI for heatmap-based analysis
-
-Deploy model via Gradio or Streamlit
-
-Improve architecture with transfer learning (e.g., VGG16, ResNet50)
+This repository also serves as a portfolio-ready deep learning project showing full workflow implementation.
